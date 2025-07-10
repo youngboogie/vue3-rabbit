@@ -18,6 +18,9 @@ export default defineConfig([
         ...globals.browser,
       },
     },
+    rules: {
+'vue/multi-word-component-names':0,}
+//不再强制要求组件命名
   },
 
   js.configs.recommended,
