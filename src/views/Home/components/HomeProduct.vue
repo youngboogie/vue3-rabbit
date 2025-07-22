@@ -1,0 +1,124 @@
+<script setup>
+import HomePanel from './HomePanel.vue'
+import  {getGoodsAPI} from '@/apis/home'
+import { ref,onMounted } from 'vue'
+import GoodsItem from './GoodsItem.vue'
+const goodsProduct = ref([])
+const getGoodsProduct = async () => {
+  const res = await getGoodsAPI()
+  goodsProduct.value = res.result
+}
+onMounted(() => {
+  getGoodsProduct()
+})
+</script>
+
+<template>
+  <div class="home-product">
+     <HomePanel :title="cate.name" v-for="cate in goodsProduct" :key="cate.id">
+      <div class="box">
+        <RouterLink class="cover" to="/">
+          <img v-img-lazy="cate.picture" />
+          <strong class="label">
+            <span>{{ cate.name }}馆</span>
+            <span>{{ cate.saleInfo }}</span>
+          </strong>
+        </RouterLink>
+        <ul class="goods-list">
+          <li v-for="goods in cate.goods" :key="goods.id">
+          <GoodsItem :goods="goods" />
+          </li>
+        </ul>
+      </div>
+    </HomePanel>
+  </div>
+</template>
+
+<style scoped lang='scss'>
+// 修改原样式，允许多个分类纵向排列
+.home-product {
+  background: #fff;
+  margin-top: 20px;
+  // 新增：让每个 HomePanel 上下分隔
+  > .home-panel {  // 假设 HomePanel 组件根元素有 home-panel 类名
+    margin-bottom: 20px;  // 每个分类面板之间留出间距
+  }
+
+  .box {
+    display: flex;
+    // 保持原有样式，但确保不会影响外层循环
+    // ... 其他样式不变
+  }
+
+  // 临时添加边框，观察是否有4个分类面板
+  .home-panel {
+    border: 1px solid #eee;  // 辅助调试，确认面板数量
+  }
+}
+  .box {
+    display: flex;
+
+    .cover {
+      width: 240px;
+      height: 610px;
+      margin-right: 10px;
+      position: relative;
+
+      img {
+        width: 100%;
+        height: 100%;
+      }
+
+      .label {
+        width: 188px;
+        height: 66px;
+        display: flex;
+        font-size: 18px;
+        color: #fff;
+        line-height: 66px;
+        font-weight: normal;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translate3d(0, -50%, 0);
+
+        span {
+          text-align: center;
+
+          &:first-child {
+            width: 76px;
+            background: rgba(0, 0, 0, 0.9);
+          }
+
+          &:last-child {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.7);
+          }
+        }
+      }
+    }
+
+    .goods-list {
+      width: 990px;
+      display: flex;
+      flex-wrap: wrap;
+
+      li {
+        width: 240px;
+        height: 300px;
+        margin-right: 10px;
+        margin-bottom: 10px;
+
+        &:nth-last-child(-n + 4) {
+          margin-bottom: 0;
+        }
+
+        &:nth-child(4n) {
+          margin-right: 0;
+        }
+      }
+    }
+
+  }
+
+</style>

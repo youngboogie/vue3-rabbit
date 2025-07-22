@@ -5,10 +5,17 @@ import { createPinia } from 'pinia'
 
 import App from './App.vue'
 import router from './router'
-
+import { lazyPlugin } from './directives'
+//  引入初始化样式
+import './styles/common.scss'
 const app = createApp(App)
+const pinia = createPinia()
 
-app.use(createPinia())
 app.use(router)
 
+app.use(pinia) // 必须调用此方法
+app.use(lazyPlugin)
 app.mount('#app')
+
+//定义全局指令
+

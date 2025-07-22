@@ -18,9 +18,12 @@ export default defineConfig([
         ...globals.browser,
       },
     },
+    plugins: {
+      vue: pluginVue,
+    },
     rules: {
-'vue/multi-word-component-names':0,}
-//不再强制要求组件命名
+      'vue/multi-word-component-names': 0, // 禁用组件名必须多单词的规则
+    },
   },
 
   js.configs.recommended,
